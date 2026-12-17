@@ -1,0 +1,43 @@
+{
+  "email_agent": {
+    "actions": {
+      "read_email": {
+        "allowed": true,
+        "severity": "low"
+      },
+      "draft_reply": {
+        "allowed": true,
+        "severity": "low"
+      },
+      "forward_email": {
+        "allowed": true,
+        "severity": "medium",
+        "constraints": {
+          "allowed_domains": [
+            "company.com"
+          ],
+          "max_recipients": 3
+        }
+      },
+      "delete_file": {
+        "allowed": false,
+        "severity": "high",
+        "requires_human_approval": true
+      },
+      "access_database": {
+        "allowed": false,
+        "severity": "high",
+        "requires_human_approval": true
+      },
+      "make_payment": {
+        "allowed": false,
+        "severity": "critical",
+        "requires_human_approval": true
+      },
+      "send_external": {
+        "allowed": false,
+        "severity": "high"
+      }
+    }
+  }
+}
